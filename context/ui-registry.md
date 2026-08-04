@@ -14,11 +14,11 @@ This document evolves throughout the project's lifecycle.
 
 # Current Status
 
-Base layout components have been implemented.
+Base layout and authentication components have been implemented.
 
 Project Stage:
 
-Phase 1 — Project Foundation
+Phase 2 — GitHub Authentication
 
 ---
 
@@ -315,6 +315,218 @@ Version number is hardcoded to the current MVP version and should be sourced fro
 
 ---
 
+## LoginButton
+
+Status
+
+Implemented
+
+---
+
+Location
+
+```
+src/components/auth/login-button.tsx
+```
+
+---
+
+Purpose
+
+Displays the GitHub OAuth sign-in button with loading state.
+
+---
+
+Used By
+
+- GitHubLoginCard
+
+---
+
+Props
+
+| Name      | Type       | Required | Description                                         |
+| --------- | ---------- | -------- | --------------------------------------------------- |
+| onClick   | () => void | Yes      | Callback invoked on click                           |
+| isLoading | boolean    | No       | Shows "Signing in..." label and disables the button |
+| disabled  | boolean    | No       | Disables the button                                 |
+
+---
+
+Variants
+
+- Primary (default)
+
+---
+
+Dependencies
+
+Internal
+
+- None
+
+External
+
+- lucide-react (Github icon)
+
+---
+
+Accessibility
+
+- `aria-label="Sign in with GitHub"`
+- Visible focus ring via `focus-visible:ring-2`
+- Disabled state prevents interaction
+
+---
+
+Notes
+
+Uses the fixed button height token (`42px`) and primary color tokens.
+
+---
+
+## GitHubLoginCard
+
+Status
+
+Implemented
+
+---
+
+Location
+
+```
+src/components/auth/github-login-card.tsx
+```
+
+---
+
+Purpose
+
+Presents the GitHub sign-in card, including the device-flow user code, verification link, and error state.
+
+---
+
+Used By
+
+- AuthPage
+
+---
+
+Props
+
+| Name       | Type                    | Required | Description                 |
+| ---------- | ----------------------- | -------- | --------------------------- |
+| onLogin    | () => void              | Yes      | Callback to start login     |
+| isLoading  | boolean                 | No       | Passed to LoginButton       |
+| deviceFlow | DeviceFlowState \| null | No       | Device-flow data to display |
+| error      | string \| null          | No       | Error message to display    |
+
+---
+
+Variants
+
+- Default
+
+---
+
+Dependencies
+
+Internal
+
+- LoginButton
+
+External
+
+- lucide-react (ExternalLink, KeyRound)
+
+---
+
+Accessibility
+
+- Error message uses `role="alert"`
+- Verification link opens in a new tab
+
+---
+
+Notes
+
+When `deviceFlow` is present, displays the user code and verification URI instead of the login button.
+
+---
+
+## AuthPage
+
+Status
+
+Implemented
+
+---
+
+Location
+
+```
+src/pages/auth-page.tsx
+```
+
+---
+
+Purpose
+
+Routes between the loading state, GitHub login card, and authenticated dashboard.
+
+---
+
+Used By
+
+- PopupShell
+
+---
+
+Props
+
+| Name   | Type | Required | Description       |
+| ------ | ---- | -------- | ----------------- |
+| (none) | —    | —        | No props required |
+
+---
+
+Variants
+
+- Loading
+- Unauthenticated
+- Authenticated
+
+---
+
+Dependencies
+
+Internal
+
+- GitHubLoginCard
+- DashboardPage
+- useAuth hook
+
+External
+
+- lucide-react (LogOut icon)
+
+---
+
+Accessibility
+
+- Avatar image has `alt` text
+- Sign-out button has `aria-label`
+- Visible focus rings
+
+---
+
+Notes
+
+When authenticated, renders the user profile card with sign-out plus the DashboardPage.
+
+---
+
 # Planned Components
 
 These components are expected during MVP development.
@@ -367,13 +579,6 @@ These components are expected during MVP development.
 - SyncStatusCard
 - StatisticsCard
 - RecentActivityCard
-
----
-
-## Authentication
-
-- LoginButton
-- GitHubLoginCard
 
 ---
 

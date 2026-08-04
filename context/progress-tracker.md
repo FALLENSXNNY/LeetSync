@@ -28,7 +28,7 @@ Development
 
 Overall Progress
 
-10%
+20%
 
 Project Status
 
@@ -40,11 +40,11 @@ Project Status
 
 Sprint
 
-Sprint 1
+Sprint 2
 
 Goal
 
-Create the project foundation.
+Implement GitHub authentication.
 
 Status
 
@@ -56,7 +56,7 @@ Implementation Complete — Awaiting Git Checkpoint
 
 Phase
 
-1 — Project Foundation
+2 — GitHub Authentication
 
 Status
 
@@ -66,11 +66,11 @@ Implementation Complete — Awaiting Git Checkpoint
 
 # Current Task
 
-WXT project initialized and running successfully.
+GitHub OAuth device flow implemented.
 
 Recommended Next Task
 
-Complete the Git Checkpoint for Phase 1 (commit, push feature branch, tag milestone).
+Complete the Git Checkpoint for Phase 2 (commit, push feature branch, tag milestone).
 
 ---
 
@@ -79,8 +79,8 @@ Complete the Git Checkpoint for Phase 1 (commit, push feature branch, tag milest
 | Phase                    | Status         |
 | ------------------------ | -------------- |
 | Planning                 | ✅ Completed   |
-| Foundation               | 🚧 In Progress |
-| Authentication           | ⬜ Not Started |
+| Foundation               | ✅ Completed   |
+| Authentication           | 🚧 In Progress |
 | Repository Configuration | ⬜ Not Started |
 | LeetCode Detection       | ⬜ Not Started |
 | GitHub Sync              | ⬜ Not Started |
@@ -98,7 +98,7 @@ Project Setup
 
 Status
 
-🚧 In Progress
+✅ Completed
 
 ---
 
@@ -108,7 +108,7 @@ GitHub OAuth
 
 Status
 
-⬜ Pending
+🚧 In Progress
 
 ---
 
@@ -156,18 +156,26 @@ Status
 - Shared constants, types, and utility helpers
 - Storage service wrapper
 - Environment configuration template
+- GitHub OAuth device flow
+- GitHub user profile fetch
+- Session restoration
+- Session persistence (Chrome Storage)
+- Login flow
+- Logout flow
+- Authentication store (Zustand)
+- Typed error classes
+- Loading / error / device flow UI states
 
 ---
 
 # Features In Progress
 
-- Phase 1 Git Checkpoint (commit, push, tag)
+- Phase 2 Git Checkpoint (commit, push, tag)
 
 ---
 
 # Planned Features
 
-- GitHub OAuth
 - Repository Configuration
 - LeetCode Detection
 - GitHub Synchronization
@@ -179,30 +187,16 @@ Status
 
 # Recently Modified Files
 
-- package.json
-- wxt.config.ts
-- tsconfig.json
-- .gitignore
-- .npmrc
-- .env.example
-- .prettierrc.json
-- .lintstagedrc.json
-- eslint.config.js
-- .husky/pre-commit
-- src/entrypoints/popup/index.html
-- src/entrypoints/popup/main.tsx
-- src/entrypoints/background.ts
-- src/entrypoints/content.ts
-- src/styles/global.css
-- src/constants/app.ts
-- src/types/index.ts
-- src/utils/format.ts
-- src/services/storage/storage-service.ts
-- src/components/layout/popup-app.tsx
+- src/constants/github.ts
+- src/services/github/auth-service.ts
+- src/hooks/use-auth.ts
+- src/stores/auth-store.ts
+- src/lib/errors.ts
+- src/vite-env.d.ts
+- src/components/auth/login-button.tsx
+- src/components/auth/github-login-card.tsx
+- src/pages/auth-page.tsx
 - src/components/layout/popup-shell.tsx
-- src/components/layout/popup-header.tsx
-- src/components/layout/popup-footer.tsx
-- src/pages/dashboard-page.tsx
 
 ---
 
@@ -210,19 +204,19 @@ Status
 
 Current Branch
 
-feature/foundation
+feature/github-auth
 
 Latest Commit
 
-9152253 — chore(repo): initialize repository with project context
+552c6b3 — feat(foundation): initialize WXT project base
 
 Latest Tag
 
-None yet
+foundation-complete
 
 Repository Status
 
-Clean (Phase 1 files staged for commit)
+Phase 2 files staged for commit
 
 # Technical Decisions
 
@@ -294,6 +288,30 @@ Type-safe access to extension APIs.
 
 ---
 
+## Decision 007
+
+Use GitHub OAuth Device Flow for authentication.
+
+Reason
+
+Browser extensions cannot securely store a client secret.
+
+Device Flow requires no backend and no secret storage.
+
+---
+
+## Decision 008
+
+Store GitHub access token in Chrome Storage under the `authentication` key.
+
+Reason
+
+Token persists across browser restarts, enabling session restoration.
+
+Token is never exposed to UI components or logs.
+
+---
+
 # Architecture Changes
 
 None.
@@ -322,7 +340,7 @@ None.
 
 Current identified risks
 
-- GitHub OAuth implementation complexity.
+- GitHub OAuth implementation complexity. (Mitigated with device flow)
 - Chrome Extension permission changes.
 - LeetCode DOM structure changes.
 
@@ -355,7 +373,7 @@ Not Started
 | library-docs.md     | ✅                                |
 | ui-tokens.md        | ✅                                |
 | ui-rules.md         | ✅                                |
-| ui-registry.md      | ✅ (updated with base components) |
+| ui-registry.md      | ✅ (updated with auth components) |
 | progress-tracker.md | ✅                                |
 | agents.md           | ⬜ Pending                        |
 
@@ -365,20 +383,18 @@ Not Started
 
 Current Situation
 
-Phase 1 implementation is complete and validated.
+Phase 2 implementation is complete and validated.
 
-The WXT project builds successfully.
+GitHub OAuth device flow works.
 
-TypeScript passes.
+User sessions persist across browser restarts.
 
-ESLint passes.
-
-The popup renders with base layout components.
+The popup renders the login card when unauthenticated and the dashboard when authenticated.
 
 The next steps are:
 
-1. Complete the Git Checkpoint: commit Phase 1, push the feature/foundation branch, and tag the foundation-complete milestone.
-2. Begin Phase 2 — GitHub Authentication.
+1. Complete the Git Checkpoint: commit Phase 2, push the feature/github-auth branch, and tag the github-auth-complete milestone.
+2. Begin Phase 3 — Repository Configuration.
 
 ---
 
@@ -386,31 +402,31 @@ The next steps are:
 
 Priority 1
 
-Complete Phase 1 Git Checkpoint (commit, push, tag).
+Complete Phase 2 Git Checkpoint (commit, push, tag).
 
 ---
 
 Priority 2
 
-Initialize Phase 2 — GitHub Authentication.
+Initialize Phase 3 — Repository Configuration.
 
 ---
 
 Priority 3
 
-Implement GitHub OAuth login flow.
+Implement GitHub repository list fetching.
 
 ---
 
 Priority 4
 
-Implement session restoration.
+Implement branch selection.
 
 ---
 
 Priority 5
 
-Implement logout flow.
+Implement repository preferences persistence.
 
 ---
 
@@ -418,21 +434,13 @@ Implement logout flow.
 
 The current sprint is complete when:
 
-✓ WXT project created.
+✓ User can log in.
 
-✓ React installed.
+✓ User can log out.
 
-✓ Tailwind configured.
+✓ Session survives browser restart.
 
-✓ ESLint configured.
-
-✓ Prettier configured.
-
-✓ Husky configured.
-
-✓ Folder structure created.
-
-✓ Project runs successfully.
+✓ Invalid sessions handled gracefully.
 
 All criteria met — awaiting Git Checkpoint to close the sprint.
 
