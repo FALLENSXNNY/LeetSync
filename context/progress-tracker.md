@@ -28,7 +28,7 @@ Development
 
 Overall Progress
 
-20%
+25%
 
 Project Status
 
@@ -40,15 +40,15 @@ Project Status
 
 Sprint
 
-Sprint 2
+Sprint 3
 
 Goal
 
-Implement GitHub authentication.
+Implement repository configuration.
 
 Status
 
-Implementation Complete — Awaiting Git Checkpoint
+Not Started
 
 ---
 
@@ -56,21 +56,21 @@ Implementation Complete — Awaiting Git Checkpoint
 
 Phase
 
-2 — GitHub Authentication
+3 — Repository Configuration
 
 Status
 
-Implementation Complete — Awaiting Git Checkpoint
+Not Started
 
 ---
 
 # Current Task
 
-GitHub OAuth device flow implemented.
+No development on Phase 3 has started.
 
 Recommended Next Task
 
-Complete the Git Checkpoint for Phase 2 (commit, push feature branch, tag milestone).
+Implement GitHub repository list fetching.
 
 ---
 
@@ -80,7 +80,7 @@ Complete the Git Checkpoint for Phase 2 (commit, push feature branch, tag milest
 | ------------------------ | -------------- |
 | Planning                 | ✅ Completed   |
 | Foundation               | ✅ Completed   |
-| Authentication           | 🚧 In Progress |
+| Authentication           | ✅ Completed   |
 | Repository Configuration | ⬜ Not Started |
 | LeetCode Detection       | ⬜ Not Started |
 | GitHub Sync              | ⬜ Not Started |
@@ -108,7 +108,7 @@ GitHub OAuth
 
 Status
 
-🚧 In Progress
+✅ Completed
 
 ---
 
@@ -165,12 +165,13 @@ Status
 - Authentication store (Zustand)
 - Typed error classes
 - Loading / error / device flow UI states
+- Storage context guard for graceful degradation outside extension context
 
 ---
 
 # Features In Progress
 
-- Phase 2 Git Checkpoint (commit, push, tag)
+None.
 
 ---
 
@@ -187,16 +188,9 @@ Status
 
 # Recently Modified Files
 
-- src/constants/github.ts
-- src/services/github/auth-service.ts
-- src/hooks/use-auth.ts
-- src/stores/auth-store.ts
-- src/lib/errors.ts
-- src/vite-env.d.ts
-- src/components/auth/login-button.tsx
-- src/components/auth/github-login-card.tsx
-- src/pages/auth-page.tsx
-- src/components/layout/popup-shell.tsx
+- src/services/storage/storage-service.ts
+- .env.example (restored to placeholder)
+- .env (local, gitignored — contains VITE_GITHUB_CLIENT_ID)
 
 ---
 
@@ -208,15 +202,15 @@ feature/github-auth
 
 Latest Commit
 
-552c6b3 — feat(foundation): initialize WXT project base
+ed23eea — fix(storage): guard against non-extension context
 
 Latest Tag
 
-foundation-complete
+github-auth-complete
 
 Repository Status
 
-Phase 2 files staged for commit
+Clean — awaiting push (env.example restoration pending commit)
 
 # Technical Decisions
 
@@ -383,18 +377,13 @@ Not Started
 
 Current Situation
 
-Phase 2 implementation is complete and validated.
+Phase 2 (GitHub Authentication) is complete, validated, committed, and pushed.
 
-GitHub OAuth device flow works.
+The `feature/github-auth` branch is up to date on origin and tagged `github-auth-complete`.
 
-User sessions persist across browser restarts.
+Phase 3 — Repository Configuration is the next phase.
 
-The popup renders the login card when unauthenticated and the dashboard when authenticated.
-
-The next steps are:
-
-1. Complete the Git Checkpoint: commit Phase 2, push the feature/github-auth branch, and tag the github-auth-complete milestone.
-2. Begin Phase 3 — Repository Configuration.
+Development of Phase 3 has not yet started.
 
 ---
 
@@ -402,31 +391,31 @@ The next steps are:
 
 Priority 1
 
-Complete Phase 2 Git Checkpoint (commit, push, tag).
+Implement GitHub repository list fetching.
 
 ---
 
 Priority 2
 
-Initialize Phase 3 — Repository Configuration.
+Implement repository selection.
 
 ---
 
 Priority 3
 
-Implement GitHub repository list fetching.
+Implement branch selection.
 
 ---
 
 Priority 4
 
-Implement branch selection.
+Implement root folder configuration.
 
 ---
 
 Priority 5
 
-Implement repository preferences persistence.
+Persist repository preferences.
 
 ---
 
@@ -434,15 +423,11 @@ Implement repository preferences persistence.
 
 The current sprint is complete when:
 
-✓ User can log in.
+✓ Repository list loads.
 
-✓ User can log out.
+✓ Configuration persists.
 
-✓ Session survives browser restart.
-
-✓ Invalid sessions handled gracefully.
-
-All criteria met — awaiting Git Checkpoint to close the sprint.
+✓ Validation works.
 
 ---
 
