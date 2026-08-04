@@ -14,11 +14,11 @@ This document evolves throughout the project's lifecycle.
 
 # Current Status
 
-No reusable UI components have been implemented yet.
+Base layout components have been implemented.
 
 Project Stage:
 
-Pre-Development
+Phase 1 — Project Foundation
 
 ---
 
@@ -72,7 +72,7 @@ List every screen using this component.
 Props
 
 | Name | Type | Required | Description |
-|------|------|----------|-------------|
+| ---- | ---- | -------- | ----------- |
 
 ---
 
@@ -112,7 +112,206 @@ Additional implementation notes.
 
 # Registered Components
 
-Currently none.
+## PopupShell
+
+Status
+
+Implemented
+
+---
+
+Location
+
+```
+src/components/layout/popup-shell.tsx
+```
+
+---
+
+Purpose
+
+Provides the 380×600 popup layout with a fixed header, scrollable content area, and sticky footer.
+
+---
+
+Used By
+
+- Popup entrypoint (via PopupApp)
+
+---
+
+Props
+
+| Name   | Type | Required | Description                                                    |
+| ------ | ---- | -------- | -------------------------------------------------------------- |
+| (none) | —    | —        | Renders PopupHeader, DashboardPage, and PopupFooter by default |
+
+---
+
+Variants
+
+- Default
+
+---
+
+Dependencies
+
+Internal
+
+- PopupHeader
+- PopupFooter
+- DashboardPage
+
+External
+
+- None
+
+---
+
+Accessibility
+
+- Semantic header/footer/main elements
+- Scrollable content region
+
+---
+
+Notes
+
+The content area (`main`) is the only scrollable region. Header and footer remain fixed.
+
+---
+
+## PopupHeader
+
+Status
+
+Implemented
+
+---
+
+Location
+
+```
+src/components/layout/popup-header.tsx
+```
+
+---
+
+Purpose
+
+Displays the LeetSync brand, logo icon, and subtitle.
+
+---
+
+Used By
+
+- PopupShell
+
+---
+
+Props
+
+| Name   | Type | Required | Description       |
+| ------ | ---- | -------- | ----------------- |
+| (none) | —    | —        | No props required |
+
+---
+
+Variants
+
+- Default
+
+---
+
+Dependencies
+
+Internal
+
+- None
+
+External
+
+- lucide-react (Braces icon)
+
+---
+
+Accessibility
+
+- Icon rendered with `aria-hidden="true"`
+- Heading hierarchy: single `h1`
+
+---
+
+Notes
+
+Uses design tokens via Tailwind theme (bg-bg-secondary, border-border, text-text-primary).
+
+---
+
+## PopupFooter
+
+Status
+
+Implemented
+
+---
+
+Location
+
+```
+src/components/layout/popup-footer.tsx
+```
+
+---
+
+Purpose
+
+Displays the version number and a GitHub link in the sticky footer.
+
+---
+
+Used By
+
+- PopupShell
+
+---
+
+Props
+
+| Name   | Type | Required | Description       |
+| ------ | ---- | -------- | ----------------- |
+| (none) | —    | —        | No props required |
+
+---
+
+Variants
+
+- Default
+
+---
+
+Dependencies
+
+Internal
+
+- None
+
+External
+
+- lucide-react (Github icon)
+
+---
+
+Accessibility
+
+- Link has `aria-label`
+- Opens in new tab with `rel="noreferrer"`
+
+---
+
+Notes
+
+Version number is hardcoded to the current MVP version and should be sourced from constants in future iterations.
 
 ---
 

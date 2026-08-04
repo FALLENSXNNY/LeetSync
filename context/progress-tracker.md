@@ -24,15 +24,15 @@ Version
 
 Current Stage
 
-Pre-Development
+Development
 
 Overall Progress
 
-0%
+10%
 
 Project Status
 
-🟡 Planning
+🟢 In Development
 
 ---
 
@@ -48,7 +48,7 @@ Create the project foundation.
 
 Status
 
-Not Started
+Implementation Complete — Awaiting Git Checkpoint
 
 ---
 
@@ -60,33 +60,33 @@ Phase
 
 Status
 
-Not Started
+Implementation Complete — Awaiting Git Checkpoint
 
 ---
 
 # Current Task
 
-No development has started.
+WXT project initialized and running successfully.
 
 Recommended Next Task
 
-Initialize the WXT project.
+Complete the Git Checkpoint for Phase 1 (commit, push feature branch, tag milestone).
 
 ---
 
 # Development Timeline
 
-| Phase | Status |
-|---------|--------|
-| Planning | ✅ Completed |
-| Foundation | ⬜ Not Started |
-| Authentication | ⬜ Not Started |
+| Phase                    | Status         |
+| ------------------------ | -------------- |
+| Planning                 | ✅ Completed   |
+| Foundation               | 🚧 In Progress |
+| Authentication           | ⬜ Not Started |
 | Repository Configuration | ⬜ Not Started |
-| LeetCode Detection | ⬜ Not Started |
-| GitHub Sync | ⬜ Not Started |
-| Dashboard | ⬜ Not Started |
-| Settings | ⬜ Not Started |
-| Testing | ⬜ Not Started |
+| LeetCode Detection       | ⬜ Not Started |
+| GitHub Sync              | ⬜ Not Started |
+| Dashboard                | ⬜ Not Started |
+| Settings                 | ⬜ Not Started |
+| Testing                  | ⬜ Not Started |
 
 ---
 
@@ -98,7 +98,7 @@ Project Setup
 
 Status
 
-⬜ Pending
+🚧 In Progress
 
 ---
 
@@ -144,19 +144,29 @@ Status
 
 # Completed Features
 
-None
+- WXT project initialized
+- TypeScript configured (strict mode)
+- Tailwind CSS v4 configured with design tokens
+- ESLint configured
+- Prettier configured
+- Husky configured with pre-commit hook (lint-staged)
+- Folder structure created
+- Base popup shell with header and footer
+- Dashboard placeholder page
+- Shared constants, types, and utility helpers
+- Storage service wrapper
+- Environment configuration template
 
 ---
 
 # Features In Progress
 
-None
+- Phase 1 Git Checkpoint (commit, push, tag)
 
 ---
 
 # Planned Features
 
-- WXT Project Setup
 - GitHub OAuth
 - Repository Configuration
 - LeetCode Detection
@@ -169,26 +179,50 @@ None
 
 # Recently Modified Files
 
-None
+- package.json
+- wxt.config.ts
+- tsconfig.json
+- .gitignore
+- .npmrc
+- .env.example
+- .prettierrc.json
+- .lintstagedrc.json
+- eslint.config.js
+- .husky/pre-commit
+- src/entrypoints/popup/index.html
+- src/entrypoints/popup/main.tsx
+- src/entrypoints/background.ts
+- src/entrypoints/content.ts
+- src/styles/global.css
+- src/constants/app.ts
+- src/types/index.ts
+- src/utils/format.ts
+- src/services/storage/storage-service.ts
+- src/components/layout/popup-app.tsx
+- src/components/layout/popup-shell.tsx
+- src/components/layout/popup-header.tsx
+- src/components/layout/popup-footer.tsx
+- src/pages/dashboard-page.tsx
 
 ---
+
 # Version Control
 
 Current Branch
 
-main
+feature/foundation
 
 Latest Commit
 
-abc1234
+9152253 — chore(repo): initialize repository with project context
 
 Latest Tag
 
-v0.1.0
+None yet
 
 Repository Status
 
-Clean
+Clean (Phase 1 files staged for commit)
 
 # Technical Decisions
 
@@ -248,6 +282,18 @@ Business logic belongs in services.
 
 ---
 
+## Decision 006
+
+Use WXT `browser` API proxy instead of raw `chrome` global.
+
+Reason
+
+Cross-browser support (Chrome, Firefox, Edge).
+
+Type-safe access to extension APIs.
+
+---
+
 # Architecture Changes
 
 None.
@@ -300,18 +346,18 @@ Not Started
 
 # Documentation Status
 
-| Document | Status |
-|----------|--------|
-| project-overview.md | ✅ |
-| architecture.md | ✅ |
-| build-plan.md | ✅ |
-| code-standards.md | ✅ |
-| library-docs.md | ✅ |
-| ui-tokens.md | ✅ |
-| ui-rules.md | ✅ |
-| ui-registry.md | ✅ |
-| progress-tracker.md | ✅ |
-| agents.md | ⬜ Pending |
+| Document            | Status                            |
+| ------------------- | --------------------------------- |
+| project-overview.md | ✅                                |
+| architecture.md     | ✅                                |
+| build-plan.md       | ✅                                |
+| code-standards.md   | ✅                                |
+| library-docs.md     | ✅                                |
+| ui-tokens.md        | ✅                                |
+| ui-rules.md         | ✅                                |
+| ui-registry.md      | ✅ (updated with base components) |
+| progress-tracker.md | ✅                                |
+| agents.md           | ⬜ Pending                        |
 
 ---
 
@@ -319,19 +365,20 @@ Not Started
 
 Current Situation
 
-Project planning is complete.
+Phase 1 implementation is complete and validated.
 
-Architecture has been finalized.
+The WXT project builds successfully.
 
-Coding standards have been established.
+TypeScript passes.
 
-Design system has been defined.
+ESLint passes.
 
-Reusable component registry has been created.
+The popup renders with base layout components.
 
-Development has not yet started.
+The next steps are:
 
-The next AI session should begin by creating the WXT project structure.
+1. Complete the Git Checkpoint: commit Phase 1, push the feature/foundation branch, and tag the foundation-complete milestone.
+2. Begin Phase 2 — GitHub Authentication.
 
 ---
 
@@ -339,31 +386,31 @@ The next AI session should begin by creating the WXT project structure.
 
 Priority 1
 
-Initialize WXT project.
+Complete Phase 1 Git Checkpoint (commit, push, tag).
 
 ---
 
 Priority 2
 
-Configure TypeScript.
+Initialize Phase 2 — GitHub Authentication.
 
 ---
 
 Priority 3
 
-Configure Tailwind CSS.
+Implement GitHub OAuth login flow.
 
 ---
 
 Priority 4
 
-Install project dependencies.
+Implement session restoration.
 
 ---
 
 Priority 5
 
-Create folder structure.
+Implement logout flow.
 
 ---
 
@@ -386,6 +433,8 @@ The current sprint is complete when:
 ✓ Folder structure created.
 
 ✓ Project runs successfully.
+
+All criteria met — awaiting Git Checkpoint to close the sprint.
 
 ---
 
